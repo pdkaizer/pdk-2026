@@ -10,6 +10,8 @@ thumbnail: /assets/images/work/modern-we-starter.png
 hero_image: /assets/images/work/modern-we-starter.png
 hero_image_alt: A lean, opinionated foundation using semantic HTML, modern CSS with cascade layers
 project_url: https://modern-web-starter.com
+resource_url: https://design-bytes.com/modern-web-starter/
+canonical: https://design-bytes.com/modern-web-starter/
 tags:
   - Design Systems
   - Modern CSS
@@ -17,28 +19,8 @@ tags:
   - AI-Assisted Development
 ---
 
-## The problem
+Most starter templates pull in frameworks, dozens of dependencies, and build tooling before any product code is written. On small projects, side projects, and design explorations, that overhead gets in the way.
 
-The modern web stack has a complexity problem. Most starter templates pull in multiple frameworks, dozens of dependencies, and layers of build tooling before a single line of product code is written. For small projects, side projects, and design explorations, this overhead isn't just unnecessary — it actively gets in the way.
+I designed and built a starter with zero dependencies: semantic HTML, modern CSS, and vanilla JavaScript with ES modules. Cascade layers make specificity explicit, and a three-tier token system (primitives, semantic tokens, component tokens) lets you retheme an interface by changing a handful of values. I built it with Claude Code and shipped a `CLAUDE.md` so others can work the same way.
 
-CSS specificity conflicts, utility-class sprawl, and the cognitive overhead of framework churn are real friction points. I wanted a foundation that solved these problems structurally, not by piling on more abstractions.
-
-## Approach
-
-The guiding constraint was zero dependencies. No framework, no preprocessor, no build step required to get started — just semantic HTML, modern CSS, and vanilla JavaScript with ES modules.
-
-The architectural bet was CSS cascade layers. Rather than fighting specificity with `!important` or relying on utility classes for overrides, cascade layers make the order of precedence explicit: `reset → tokens → base → components → utilities`. Every rule knows exactly where it sits. Adding a new component layer never breaks an existing one.
-
-The token system follows three tiers: primitives (raw values), semantic tokens (purpose-mapped aliases), and component tokens (scoped overrides). This separation means you can retheme an entire interface by changing a handful of semantic tokens without touching component code.
-
-## Key decisions
-
-**Fluid type scale over breakpoint-based sizes.** All type sizes use `clamp()` to scale smoothly between viewport extremes — no font-size overrides at arbitrary breakpoints.
-
-**Light and dark mode built in.** The starter respects `prefers-color-scheme` by default and supports localStorage persistence so user preference survives page loads without a flash of wrong theme.
-
-**CLAUDE.md included.** The repo ships with a `CLAUDE.md` file that documents project conventions for AI coding assistants. This reflects how the project was built — with Claude Code as a collaborative tool throughout — and makes the same workflow available to anyone who picks up the starter.
-
-## Outcome
-
-The result is a starter that weighs almost nothing but scales further than most projects will need. Five page layout templates, base components (buttons, badges, callouts, code blocks), and a token system that's genuinely easy to extend. The headline stat: 0 dependencies, infinite customizability.
+It includes five page layouts, base components, a fluid type scale, and light and dark modes, with nothing to install or keep updated.

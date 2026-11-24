@@ -64,6 +64,37 @@ article:has(.case-study-hero) .prose p {
   }
 }
 
+/* Projects that now live on Design Bytes: note, main button, direct link. */
+.case-study-resource {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-end: var(--space-10);
+}
+
+.case-study-resource__note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.case-study-resource__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.case-study-resource__direct {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-underline-offset: 0.2em;
+  transition: color var(--duration-fast) ease;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
+
 .case-study-meta {
   display: grid;
   gap: var(--space-4);

@@ -5,7 +5,9 @@ eleventyExcludeFromCollections: true
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {%- for item in collections.all | sort(false, false, "url") %}
-  {%- if item.url and item.url.endsWith("/") and not item.data.sitemapExclude %}
+  {#- Skip pages whose canonical version lives on another site. -#}
+  {%- set offsiteCanonical = item.data.canonical and not item.data.canonical.startsWith(site.url) %}
+  {%- if item.url and item.url.endsWith("/") and not item.data.sitemapExclude and not offsiteCanonical %}
   <url>
     <loc>{{ item.url | absoluteUrl(site.url) }}</loc>
     <lastmod>{{ item.date | htmlDateString }}</lastmod>

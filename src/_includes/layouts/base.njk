@@ -16,6 +16,9 @@
     <meta property="og:title" content="{{ ogTitle }}" />
     <meta property="og:description" content="{{ ogDesc }}" />
     <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    {% if canonical %}
+      <link rel="canonical" href="{{ canonical }}" />
+    {% endif %}
     <meta property="og:image" content="{{ site.url }}{{ ogImg }}" />
 
     <!-- Twitter Card -->
