@@ -9,7 +9,8 @@ order: 3
 thumbnail: /assets/images/work/portfolio-starter.png
 hero_image: /assets/images/work/portfolio-starter.png
 hero_image_alt: Portfolio Starter — a beginner-friendly HTML and CSS portfolio template
-project_url: https://github.com/pdkaizer/Portfolio-Starter
+project_url: https://pdkaizer.github.io/Portfolio-Starter/
+repo_url: https://github.com/pdkaizer/Portfolio-Starter
 tags:
   - Curriculum Design
   - Modern CSS

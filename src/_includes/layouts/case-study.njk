@@ -33,13 +33,23 @@ layout: layouts/base.njk
   {% if resource_url %}
     {# Project now lives on Design Bytes: send readers there, keep the direct link secondary. #}
     <div class="l-wrapper">
-      <div class="case-study-resource">
-        <p class="case-study-resource__note">Now published as a Resource on Design Bytes.</p>
-        <div class="case-study-resource__actions">
+      <div class="case-study-links">
+        <p class="case-study-links__note">Now published as a Resource on Design Bytes.</p>
+        <div class="case-study-links__actions">
           <a class="btn btn--primary" href="{{ resource_url }}" target="_blank" rel="noopener noreferrer">Read more on Design Bytes</a>
           {% if project_url %}
-            <a class="case-study-resource__direct" href="{{ project_url }}" target="_blank" rel="noopener noreferrer">Go straight to {{ project_url | replace("https://", "") | replace("http://", "") | replace("www.", "") | replace(r/\/$/, "") }}</a>
+            <a class="case-study-links__secondary" href="{{ project_url }}" target="_blank" rel="noopener noreferrer">Go straight to {{ project_url | replace("https://", "") | replace("http://", "") | replace("www.", "") | replace(r/\/$/, "") }}</a>
           {% endif %}
+        </div>
+      </div>
+    </div>
+  {% elif project_url and repo_url %}
+    {# Live project as the main button, source code as a secondary link. #}
+    <div class="l-wrapper">
+      <div class="case-study-links">
+        <div class="case-study-links__actions">
+          <a class="btn btn--primary" href="{{ project_url }}" target="_blank" rel="noopener noreferrer">View the live project</a>
+          <a class="case-study-links__secondary" href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
         </div>
       </div>
     </div>
