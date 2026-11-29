@@ -11,6 +11,8 @@ hero_image: /assets/images/work/portfolio-starter.png
 hero_image_alt: Portfolio Starter — a beginner-friendly HTML and CSS portfolio template
 project_url: https://pdkaizer.github.io/Portfolio-Starter/
 repo_url: https://github.com/pdkaizer/Portfolio-Starter
+resource_url: https://design-bytes.com/portfolio-starter/
+canonical: https://design-bytes.com/portfolio-starter/
 tags:
   - Curriculum Design
   - Modern CSS
@@ -18,31 +20,8 @@ tags:
   - Accessibility
 ---
 
-## The problem
+Designers working through the From Figma to Fluent Code curriculum learn modern HTML and CSS across five phases, but without a real project to build, the concepts stay abstract. Applying them to something real is where most learners stall.
 
-Learning to code from tutorials is easy. Applying that knowledge to something real is where most designers stall. The From Figma to Fluent Code curriculum teaches modern HTML and CSS across five phases — but without a concrete project to build, the concepts stay abstract.
+I designed and built the Portfolio Starter as the curriculum's hands-on capstone: a deliberately incomplete, zero-setup template. There's no package manager or build step; learners open `index.html` and start editing. Every feature maps to a lesson, from the three-tier token system and cascade layers to Grid, container queries, fluid type, and light and dark themes, and comments and TODO markers show what to replace with their own work.
 
-The Portfolio Starter is the answer to that gap: a deliberately incomplete template that gives learners enough structure to orient themselves, and enough blank space to make it their own.
-
-## Approach
-
-The template is intentionally zero-setup. No package manager, no build tool, no terminal required — open `index.html` in a browser and start editing. That constraint keeps the focus on the code itself rather than the toolchain around it, which is exactly right for someone working through a curriculum rather than shipping production software.
-
-Every feature in the template maps directly to a concept from the curriculum. The design token system uses a three-tier structure of CSS custom properties — primitives, semantic tokens, component tokens — so learners practice the same architecture they studied in Phase 3. The layout uses Flexbox and Grid in real contexts, not toy examples. Container queries demonstrate responsive design without media query hacks. Light and dark mode theming is wired up and ready to customize.
-
-## What it teaches
-
-The template is annotated throughout with comments explaining semantic element choices, and TODO markers flag the sections learners are expected to replace with their own content. Working through it, they practice:
-
-- Semantic HTML and heading hierarchy
-- CSS custom properties and three-tier token architecture
-- BEM naming conventions and cascade layers
-- Flexbox and Grid in a real layout
-- Container queries for component-level responsiveness
-- Fluid typography with `clamp()`
-- Pseudo-classes and transitions
-- ARIA attributes and accessible markup patterns
-
-## Outcome
-
-The Portfolio Starter functions as both a learning tool and a deliverable — by the time a student finishes the capstone, they have a working portfolio they can actually deploy. Hosting is intentionally approachable: Netlify Drop, GitHub Pages, or Vercel all work with no configuration required.
+By the end of the capstone, learners have a working portfolio they can deploy to Netlify Drop, GitHub Pages, or Vercel with no configuration.

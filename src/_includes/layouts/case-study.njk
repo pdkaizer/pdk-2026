@@ -40,6 +40,9 @@ layout: layouts/base.njk
           {% if project_url %}
             <a class="case-study-links__secondary" href="{{ project_url }}" target="_blank" rel="noopener noreferrer">Go straight to {{ project_url | replace("https://", "") | replace("http://", "") | replace("www.", "") | replace(r/\/$/, "") }}</a>
           {% endif %}
+          {% if repo_url %}
+            <a class="case-study-links__secondary" href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+          {% endif %}
         </div>
       </div>
     </div>
