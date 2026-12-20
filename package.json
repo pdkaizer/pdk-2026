@@ -12,6 +12,7 @@
     "build:md": "node scripts/html-to-markdown.js",
     "build:search": "pagefind --site _site",
     "new-gallery": "node scripts/new-gallery.js",
+    "new-case-study": "node scripts/new-case-study.js",
     "new-thought": "node scripts/new-thought.js"
   },
   "devDependencies": {

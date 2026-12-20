@@ -52,5 +52,15 @@ npm run new-thought
 
 Answer the prompts (title, category, description, tags, date, URL slug, optional OG image) and it writes `src/thoughts/<slug>.md` with the front matter filled in and a placeholder ready to write in. Preview at `/thoughts/<slug>/`.
 
-Both scripts are interactive — run them in a real terminal and answer each prompt (pressing Enter accepts the default shown in parentheses).
+### New case study
+
+If the case study has an image, drop it into `src/assets/images/work/` named after the slug (e.g. `src/assets/images/work/my-project.png`). Then run:
+
+```bash
+npm run new-case-study
+```
+
+Answer the prompts (title, category, summary, role, company, year, order on the Work page, tags, URL slug, image and alt text, then optional live project, repo and Design Bytes Resource URLs). The script finds an image named after the slug and uses it for both the thumbnail and the hero. If you give a Resource URL, it can also set `canonical` so the page points search engines to Design Bytes and is left out of the sitemap. It writes `src/case-studies/<slug>.md` with the front matter filled in and placeholder sections ready to write in. Preview at `/work/<slug>/`.
+
+All three scripts are interactive — run them in a real terminal and answer each prompt (pressing Enter accepts the default shown in parentheses).
 
