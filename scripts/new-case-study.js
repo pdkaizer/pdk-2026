@@ -89,6 +89,13 @@ async function main() {
     ? await ask('\nImage found — use it?', `/assets/images/work/${foundImage}`)
     : await ask('\nImage path (leave blank to skip, e.g. /assets/images/work/<slug>.png)');
   const imageAlt = image ? await ask('Image alt text (describe what the image shows)') : '';
+  // Work page cards crop thumbnails to 4:3. Wide device mockups lose their
+  // edges, so they can opt in to showing the whole image instead.
+  const fitThumbnail = image
+    ? (await ask('Show the whole image on the Work card instead of cropping to 4:3? (for wide mockups) y/n', 'n'))
+        .toLowerCase()
+        .startsWith('y')
+    : false;
 
   console.log('\nLinks (all optional, press Enter to skip):');
   const projectUrl = await ask('Live project URL (main button)');
@@ -112,6 +119,7 @@ async function main() {
   lines.push(`order: ${order}`);
   if (image) {
     lines.push(`thumbnail: ${image}`);
+    if (fitThumbnail) lines.push('thumbnail_fit: contain');
     lines.push(`hero_image: ${image}`);
     lines.push(`hero_image_alt: ${yamlString(imageAlt || title)}`);
   }
