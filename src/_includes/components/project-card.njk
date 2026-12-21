@@ -1,7 +1,7 @@
 {% set project = project %}
 <div class="project-card-wrap">
   <a class="project-card" href="{{ project.url }}">
-    <div class="project-card__image">
+    <div class="project-card__image{% if project.data.thumbnail_fit == "contain" %} project-card__image--contain{% endif %}">
       {% if project.data.thumbnail %}
         <img
           src="{{ project.data.thumbnail }}"

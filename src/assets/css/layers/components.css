@@ -353,6 +353,13 @@
     object-fit: cover;
     transition: transform var(--duration-base) var(--ease-out);
   }
+
+  /* Opt-in via `thumbnail_fit: contain`: show the whole image, letterboxed,
+     for wide device mockups that would lose their edges to cropping. */
+  &.project-card__image--contain img {
+    object-fit: contain;
+    padding: var(--space-4);
+  }
 }
 
 .project-card__meta {
