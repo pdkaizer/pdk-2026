@@ -438,6 +438,12 @@
     object-fit: cover;
     transition: transform var(--duration-base) var(--ease-out);
   }
+
+  /* Opt-in via a case study's `thumbnail_fit: contain`: show the whole image. */
+  &.post-card__image--contain img {
+    object-fit: contain;
+    padding: var(--space-4);
+  }
 }
 
 .post-card__body {

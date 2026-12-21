@@ -79,16 +79,28 @@ ogImage: /assets/images/pdk-og-image.png
 {% if collections.caseStudies | length %}
 <section class="l-wrapper l-section">
   <div class="section-header">
-    <p class="section-label">Selected work</p>
+    <p class="section-label">Featured project</p>
     <a href="/work/" class="btn btn--secondary">All projects</a>
   </div>
 
-  <div class="l-grid">
-    {% for project in collections.caseStudies | limit(2) %}
-      {% set project = project %}
-      {% include "components/project-card.njk" %}
-    {% endfor %}
-  </div>
+  {# The first case study by Work page order (lowest `order`). #}
+  {% set project = collections.caseStudies[0] %}
+  <a class="post-card post-card--featured" href="{{ project.url }}">
+    {% if project.data.thumbnail %}
+      <div class="post-card__image{% if project.data.thumbnail_fit == "contain" %} post-card__image--contain{% endif %}">
+        <img src="{{ project.data.thumbnail }}" alt="{{ project.data.thumbnail_alt or project.data.title }}" loading="lazy" />
+      </div>
+    {% else %}
+      <div class="post-card__image post-card__image--placeholder"></div>
+    {% endif %}
+    <div class="post-card__body">
+      <p class="post-card__date">{{ project.data.category }}{% if project.data.year %} · {{ project.data.year }}{% endif %}</p>
+      <h2 class="post-card__title">{{ project.data.title }}</h2>
+      {% if project.data.summary %}
+        <p class="post-card__summary">{{ project.data.summary }}</p>
+      {% endif %}
+    </div>
+  </a>
 </section>
 {% endif %}
 
