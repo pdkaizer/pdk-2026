@@ -639,3 +639,22 @@ article:has(.thought-hero) .prose p {
     resize: vertical;
   }
 }
+
+/* ─── Case Study inline figures ──────────────────────────── */
+
+.case-study-figure {
+  margin-block: var(--space-8);
+
+  & img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+  }
+
+  & figcaption {
+    margin-block-start: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+}

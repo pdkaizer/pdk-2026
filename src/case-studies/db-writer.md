@@ -40,7 +40,10 @@ I didn't want two apps. I wanted one editor that could live in several homes.
 
 So the native app is a shell. It runs the same web editor inside a WebKit view, and Swift handles everything the editor can't do from inside a browser. The connection between them is a **bridge**: 14 calls that cover everything the editor needs from outside itself. Those are files, images, link details, Claude, and publishing.
 
-<!-- TODO image: Diagram: the editor on top, the bridge in the middle, the Node server on one side and Swift on the other -->
+<figure class="case-study-figure">
+  <img src="/assets/images/work/bridge-diagram.png" width="1600" height="1120" loading="lazy" alt="Architecture diagram. At the top, one editor: the DB Writer editor, built in HTML, CSS and JavaScript, which moves a piece from sources to outline to draft to publish and doesn't know where it's running. In the middle, the contract: the bridge, 14 calls covering files, images, link details, Claude and publishing. At the bottom, four homes. Web: a Node server answers the calls over HTTP, with files on disk, publishing with git and the API key in a .env file. Mac: Swift answers the calls from a WebKit view, with a writing folder, publishing with git and the API key in the Keychain. iPhone and iPad: the same Swift code built for iOS, with an iCloud Drive folder, working offline, drafting there and publishing on the Mac. The Mac and iOS apps share their Swift code." />
+  <figcaption>One editor, one contract, four homes.</figcaption>
+</figure>
 
 The editor doesn't know where it's running. On the web, the bridge talks to the Node server. In the app, a native version of the same file hands each call to Swift, which follows the same rules: version checks on files, the same data formats, the same publishing flow.
 
@@ -56,7 +59,10 @@ The repo tells the story better than I can remember it.
 
 **November: proving the bet.** Prompts, and then "bytes", the short pieces Design Bytes is named for, went into the editor and showed up on every platform. That was when I knew the architecture held up. Nothing was ported, because there was nothing to port.
 
-<!-- TODO image: Timeline strip: 16 commits, Oct 21 – Nov 23 -->
+<figure class="case-study-figure">
+  <img src="/assets/images/work/commit-timeline.png" width="1600" height="540" loading="lazy" alt="Timeline of 16 commits from October 21 to November 23, 2026. Mac work runs October 21 to 26, iPhone and iPad work October 27 to 30, then features added once and shipped everywhere through November. Commits by day: two on October 21 (Mac prototype), one each on October 22 (publishing) and 23, three on October 25 (em dash fix), two on the 26th, three on the 27th (iCloud Drive), one each on the 28th, the 30th and November 1 (prompts), then a three-week gap before one on November 23 (bytes)." />
+  <figcaption>16 commits, October 21 – November 23, 2026.</figcaption>
+</figure>
 
 ## The details only a user catches
 
